@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="title" content="A Digital Birthday Surprise for Saikeerthi 💖">
+  <meta name="description" content="A timeless interactive digital birthday keepsake created with love for Saikeerthi by her brother.">
+  <title>For Saikeerthi 💖 — Happy Birthday</title>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Dancing+Script:wght@700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Sriracha&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- GSAP & Canvas Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Background Audio Track -->
+  <audio id="bg-audio" src="./assets/bg_music.mp3" loop></audio>
+
+  <!-- Film Lens Overlays -->
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- Audio Controller -->
+  <button class="audio-controller is-paused" id="audio-toggle" title="Toggle Music">
+    <div class="sound-wave">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="audio-state-text">Play Music</span>
+  </button>
+
+  <!-- Global Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Color Flood Transition Layer -->
+  <div class="color-flood-overlay" id="flood-overlay"></div>
+
+  <!-- Master App Viewport Scene Container -->
+  <main id="app-viewport">
+
+    <!-- SCENE 0: FULL-SCREEN PANDA GIF OPENING -->
+    <section class="scene-layer is-active" id="act-panda">
+      <div class="panda-img-wrap">
+        <img src="./assets/panda_opening.gif" alt="Panda Opening Surprise">
+      </div>
+    </section>
+
+    <!-- SCENE 1: MYSTERIOUS OPENING -->
+    <section class="scene-layer" id="act-0">
+      <div class="act-0-glow-point"></div>
+      <div class="act-0-title-container">
+        <h1 class="act-0-line-1">Something beautiful is waiting…</h1>
+        <h2 class="act-0-line-2">for you…</h2>
+      </div>
+      <p class="act-0-hint"><i class="fa-solid fa-sparkles"></i> Tap anywhere to enter</p>
+    </section>
+
+    <!-- ACT 1: INTERACTIVE HEART INVITATION -->
+    <section class="scene-layer" id="act-1">
+      <div class="heart-wrap" id="interactive-heart">
+        <div class="heart-glow-ring"></div>
+        <svg class="heart-svg-btn" viewBox="0 0 100 92">
+          <defs>
+            <radialGradient id="hg1" cx="38%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#ffd9e4" />
+              <stop offset="42%" stop-color="#ff4d6d" />
+              <stop offset="82%" stop-color="#8a1538" />
+              <stop offset="100%" stop-color="#4a041a" />
+            </radialGradient>
+            <linearGradient id="hsheen1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.85)" />
+              <stop offset="35%" stop-color="rgba(255,255,255,0)" />
+            </linearGradient>
+          </defs>
+          <path d="M50 86.5C26 68 10.5 53.6 10.5 34.6 10.5 20.4 21 11 33.2 11c8.6 0 14.2 4.7 16.8 11.4C52.6 15.7 58.2 11 66.8 11 79 11 89.5 20.4 89.5 34.6 89.5 53.6 74 68 50 86.5Z" fill="url(#hg1)" />
+          <path d="M50 86.5C26 68 10.5 53.6 10.5 34.6 10.5 20.4 21 11 33.2 11c8.6 0 14.2 4.7 16.8 11.4C52.6 15.7 58.2 11 66.8 11 79 11 89.5 20.4 89.5 34.6 89.5 53.6 74 68 50 86.5Z" fill="url(#hsheen1)" opacity="0.7" />
+          <ellipse cx="34" cy="30" rx="8.5" ry="5.4" fill="#fff" opacity="0.7" />
+        </svg>
+        <p class="heart-tap-prompt">Tap the heart ❤️</p>
+      </div>
+    </section>
+
+    <!-- ACT 3: SAIKEERTHI HERO REVEAL (SCROLLABLE REVEAL) -->
+    <section class="scene-layer" id="act-3">
+      <div class="hero-reveal-container">
+        <div class="hero-photo-frame" id="hero-frame">
+          <div class="hero-photo-wrap">
+            <img src="./assets/sai_keerthi.jpg" alt="Saikeerthi">
+          </div>
+        </div>
+        <h1 class="hero-name-title" id="hero-name">SAIKEERTHI</h1>
+        <p class="hero-subtitle" id="hero-sub">To My Beautiful Sister 💖</p>
+
+        <div class="scroll-cue">
+          <span>Scroll to Discover</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <button class="action-next-btn" id="btn-to-memories">
+          <span>Explore Memories</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 4: 3D PHOTO MEMORY EXPERIENCE (SAIKEERTHI'S REAL PHOTOS) -->
+    <section class="scene-layer" id="act-4">
+      <div class="memory-header">
+        <h2>Moments &amp; Memories 📸✨</h2>
+        <p>Swipe or drag horizontally to travel through memories</p>
+      </div>
+
+      <div class="carousel-stage">
+        <div class="carousel-3d-stack" id="carousel-stack">
+          <!-- 10 Real Photo Cards without text overlays -->
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/sai_keerthi.jpg" alt="Saikeerthi Photo 1">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_1.jpg" alt="Saikeerthi Photo 2">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_2.jpg" alt="Saikeerthi Photo 3">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_3.jpg" alt="Saikeerthi Photo 4">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_4.jpg" alt="Saikeerthi Photo 5">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/sai_keerthi.jpg" alt="Saikeerthi Photo 6">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_1.jpg" alt="Saikeerthi Photo 7">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_2.jpg" alt="Saikeerthi Photo 8">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_3.jpg" alt="Saikeerthi Photo 9">
+            </div>
+          </div>
+          <div class="carousel-card">
+            <div class="card-inner">
+              <img src="./assets/photo_4.jpg" alt="Saikeerthi Photo 10">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="action-next-btn" id="btn-to-garden">
+        <span>Enter Botanical Garden</span> <i class="fa-solid fa-leaf"></i>
+      </button>
+    </section>
+
+    <!-- ACT 5 & 6: MAGICAL BLOOMING BOTANICAL GARDEN -->
+    <section class="scene-layer" id="act-5">
+      <canvas id="garden-canvas"></canvas>
+      <div class="garden-overlay-content">
+        <h3 class="garden-title-small" id="garden-title-small">A Garden Blooming For</h3>
+        <h2 class="garden-name-main" id="garden-name-main">Saikeerthi 🌸</h2>
+        <button class="btn-glass-letter" id="btn-to-letter">
+          <span>Read Special Letter</span> <i class="fa-regular fa-envelope"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 7: EMOTIONAL BROTHER'S PERSONAL LETTER -->
+    <section class="scene-layer" id="act-7">
+      <div class="envelope-wrapper">
+        <h2 class="letter-header-title" id="letter-title">My Dear Sai 💕</h2>
+        <div class="letter-gif-box">
+          <img src="./assets/mewmew.gif" alt="Cutie Gif">
+        </div>
+        <div class="letter-typewriter-body" id="letter-typewriter"></div>
+        <button class="action-next-btn" id="btn-to-final" style="margin-top: 25px; align-self: center;">
+          <span>Grand Celebration</span> <i class="fa-solid fa-cake-candles"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 8: TIMELESS FINAL KEEPSAKE & REPLAY -->
+    <section class="scene-layer" id="act-8">
+      <div class="final-card">
+        <h2 class="final-title-happy">HAPPY BIRTHDAY</h2>
+        <h1 class="final-title-name" id="final-name">SAIKEERTHI</h1>
+        <p class="final-subtitle-exact" id="final-subtitle-exact">
+          Keep smiling, follow your heart, and make every dream come true. ❤️
+        </p>
+        <div class="final-message-body" id="final-text">
+          Life is waiting to give you so many beautiful moments, Sai.
+
+Follow the path that makes your heart happy, hold on to the people who love you, and never stop becoming the person you want to be.
+
+Wherever life takes you, always remember that you will have a brother who is proud to call you his blood sister.
+
+You are not only my chelli — you are my friend, my family, and sometimes even my mother in the way you care for me.
+
+Keep that beautiful smile forever.
+
+Happy Birthday, my dear Sai. ❤️
+        </div>
+        <p class="final-signature" id="final-sig">With all my love,<br>Your brother ❤️</p>
+
+        <button class="replay-btn" id="btn-replay">
+          <i class="fa-solid fa-rotate-left"></i> Experience Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

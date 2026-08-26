@@ -1,0 +1,831 @@
+/* ============================================================
+   MASTER CINEMATIC BIRTHDAY SURPRISE FOR SAIKEERTHI (FINAL PERSONAL UPGRADE)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Dancing+Script:wght@700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Sriracha&display=swap');
+
+:root {
+  --bg-opening-center: #2b0b23;
+  --bg-opening-mid: #140513;
+  --bg-opening-edge: #070208;
+
+  --bg-garden-start: #1b071a;
+  --bg-garden-mid: #380d27;
+  --bg-garden-end: #541433;
+
+  --text-light: #fff8f0;
+  --text-muted: #e6b8c9;
+  --rose-pink: #ff8fa3;
+  --rose-glow: #ff4d6d;
+  --deep-burgundy: #590d22;
+  --gold-accent: #f7c566;
+  --gold-glow: #ffdf9e;
+  --paper-cream: #fff9f2;
+
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-script: 'Great Vibes', 'Dancing Script', cursive;
+  --font-title: 'Cinzel', serif;
+
+  --ease-cinematic: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #070208;
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #070208;
+}
+
+/* Atmospheric Lens Overlays */
+.cinema-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.cinema-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(circle at center, transparent 35%, rgba(5, 2, 6, 0.85) 100%);
+}
+
+/* Floating Audio & Mute Controls */
+.audio-controller {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 143, 163, 0.3);
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.audio-controller:hover {
+  background: rgba(255, 143, 163, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(255, 77, 109, 0.4);
+}
+
+.sound-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.sound-wave span {
+  width: 3px;
+  height: 100%;
+  background: var(--rose-pink);
+  border-radius: 2px;
+  animation: waveBar 1.2s infinite ease-in-out alternate;
+}
+
+.sound-wave span:nth-child(2) { animation-delay: 0.2s; }
+.sound-wave span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes waveBar {
+  0% { height: 30%; }
+  100% { height: 100%; }
+}
+
+.audio-controller.is-paused .sound-wave span {
+  animation-play-state: paused;
+  height: 30%;
+}
+
+/* Master Scene Canvas Container */
+#app-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Universal Scene Layer Base */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease-cinematic), transform 1.2s var(--ease-cinematic);
+  z-index: 1;
+}
+
+.scene-layer.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* Particle Canvas Backdrop */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================================
+   ACT 0-A: FULL-SCREEN PANDA GIF OPENING SCENE
+   ============================================================ */
+#act-panda {
+  background: #070208;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.panda-img-wrap {
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panda-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ============================================================
+   ACT 0-B: MYSTERIOUS CINEMATIC OPENING (UPGRADED ATMOSPHERE)
+   ============================================================ */
+#act-0 {
+  background: radial-gradient(circle at center, var(--bg-opening-center) 0%, var(--bg-opening-mid) 50%, var(--bg-opening-edge) 100%);
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.act-0-glow-point {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold-glow);
+  box-shadow: 0 0 35px 12px rgba(247, 197, 102, 0.7), 0 0 90px 35px rgba(255, 77, 109, 0.45);
+  animation: pulseGlowPoint 3s infinite alternate ease-in-out;
+  margin-bottom: 35px;
+}
+
+@keyframes pulseGlowPoint {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.45); opacity: 1; }
+}
+
+.act-0-title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.act-0-line-1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4.5vw, 3.4rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-light);
+  text-shadow: 0 0 20px rgba(255, 248, 240, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpText 2s 0.5s forwards var(--ease-cinematic);
+}
+
+.act-0-line-2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--rose-pink);
+  text-shadow: 0 0 25px rgba(255, 143, 163, 0.7);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpText 2s 1.5s forwards var(--ease-cinematic);
+}
+
+@keyframes fadeUpText {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.act-0-hint {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUpText 2s 2.5s forwards var(--ease-cinematic), pulseHint 2s infinite alternate;
+}
+
+@keyframes pulseHint {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ============================================================
+   ACT 1: INTERACTIVE HEART INVITATION
+   ============================================================ */
+#act-1 {
+  background: radial-gradient(circle at center, #2e0b23 0%, #0d030c 100%);
+}
+
+.heart-wrap {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.heart-glow-ring {
+  position: absolute;
+  width: clamp(240px, 48vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.5), rgba(247, 197, 102, 0.2) 50%, transparent 75%);
+  filter: blur(16px);
+  animation: pulseHeartGlow 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulseHeartGlow {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.25); opacity: 1; }
+}
+
+.heart-svg-btn {
+  width: clamp(140px, 30vw, 220px);
+  height: auto;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 15px 35px rgba(255, 77, 109, 0.6));
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.heart-wrap:hover .heart-svg-btn {
+  transform: scale(1.08);
+}
+
+.heart-wrap:active .heart-svg-btn {
+  transform: scale(0.92);
+}
+
+.heart-tap-prompt {
+  margin-top: 35px;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--rose-pink);
+  text-shadow: 0 0 15px rgba(255, 143, 163, 0.6);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   ACT 2: CINEMATIC FLOOD TRANSITION LAYER
+   ============================================================ */
+.color-flood-overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff4d6d 0%, #8a1538 60%, #070208 100%);
+  pointer-events: none;
+  z-index: 8000;
+  transform: scale(0.001);
+  opacity: 0;
+  transition: transform 1.4s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.5s ease;
+}
+
+.color-flood-overlay.is-flooding {
+  opacity: 1;
+  transform: scale(38);
+}
+
+/* ============================================================
+   ACT 3: SAIKEERTHI HERO REVEAL (MOBILE-FIRST SCROLL FIX)
+   ============================================================ */
+#act-3 {
+  background: radial-gradient(circle at top center, #360c29 0%, #150414 60%, #070208 100%);
+  min-height: 100svh;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: max(40px, env(safe-area-inset-top));
+  padding-bottom: max(60px, env(safe-area-inset-bottom));
+  justify-content: flex-start;
+}
+
+.hero-reveal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+.hero-photo-frame {
+  position: relative;
+  width: min(68vw, 330px);
+  aspect-ratio: 10/16;
+  border-radius: 180px;
+  padding: 8px;
+  background: linear-gradient(135deg, rgba(255, 143, 163, 0.9), rgba(247, 197, 102, 0.9));
+  box-shadow: 0 20px 60px rgba(255, 77, 109, 0.5), 0 0 80px rgba(247, 197, 102, 0.3);
+  margin-bottom: 25px;
+  transition: transform 0.6s var(--ease-cinematic);
+}
+
+.hero-photo-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 175px;
+  overflow: hidden;
+  border: 4px solid var(--paper-cream);
+  position: relative;
+}
+
+.hero-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-cinematic);
+}
+
+.hero-name-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 5px;
+  background: linear-gradient(135deg, #ffffff 30%, var(--rose-pink) 70%, var(--gold-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  color: var(--gold-accent);
+  text-shadow: 0 0 15px rgba(247, 197, 102, 0.5);
+  margin-bottom: 30px;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  animation: bounceCue 2s infinite ease-in-out;
+}
+
+@keyframes bounceCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.action-next-btn {
+  background: linear-gradient(135deg, var(--rose-pink), var(--rose-glow));
+  color: #fff;
+  border: none;
+  padding: 14px 38px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.action-next-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(255, 77, 109, 0.8);
+}
+
+/* ============================================================
+   ACT 4: 3D PHOTO MEMORY EXPERIENCE (NO TEXT CAPTIONS)
+   ============================================================ */
+#act-4 {
+  background: radial-gradient(circle at center, #22081c 0%, #090209 100%);
+  padding: 40px 20px;
+}
+
+.memory-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.memory-header h2 {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: var(--rose-pink);
+}
+
+.memory-header p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 60vh, 520px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+.carousel-3d-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-card {
+  --items: 10;
+  --width: clamp(230px, 36vw, 330px);
+  --height: clamp(310px, 52vw, 440px);
+  --x: calc(var(--active) * 750%);
+  --y: calc(var(--active) * 180%);
+  --rot: calc(var(--active) * 110deg);
+  --opacity: calc(var(--zIndex) / var(--items) * 3 - 2);
+
+  position: absolute;
+  z-index: var(--zIndex);
+  width: var(--width);
+  height: var(--height);
+  border-radius: 24px;
+  overflow: hidden;
+  user-select: none;
+  transform-origin: 0% 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 143, 163, 0.3);
+  background: #140715;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transform: translate(var(--x), var(--y)) rotate(var(--rot));
+  transition: transform 0.8s var(--ease-cinematic), border-color 0.3s ease;
+}
+
+.carousel-card:hover {
+  border-color: var(--rose-pink);
+}
+
+.card-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--opacity);
+  transition: opacity 0.8s var(--ease-cinematic);
+}
+
+.card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ACT 5 & 6: MAGICAL BOTANICAL GARDEN CANVAS
+   ============================================================ */
+#act-5 {
+  background: radial-gradient(circle at center, var(--bg-garden-mid) 0%, var(--bg-garden-start) 60%, #040105 100%);
+  overflow: hidden;
+}
+
+#garden-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.garden-overlay-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -120px;
+}
+
+.garden-title-small {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-style: italic;
+  color: var(--text-light);
+  text-shadow: 0 0 15px rgba(255, 248, 240, 0.6);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.garden-name-main {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--gold-accent);
+  text-shadow: 0 0 25px rgba(247, 197, 102, 0.9);
+  opacity: 0;
+  transition: opacity 1.5s ease 0.5s;
+}
+
+.garden-title-small.is-visible, .garden-name-main.is-visible {
+  opacity: 1;
+}
+
+.btn-glass-letter {
+  margin-top: 35px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 143, 163, 0.4);
+  color: var(--text-light);
+  padding: 12px 36px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 143, 163, 0.3);
+  pointer-events: auto;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.btn-glass-letter.is-visible {
+  opacity: 1;
+}
+
+.btn-glass-letter:hover {
+  background: rgba(255, 143, 163, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 77, 109, 0.6);
+}
+
+/* ============================================================
+   ACT 7: EMOTIONAL BROTHER'S PERSONAL LETTER
+   ============================================================ */
+#act-7 {
+  background: radial-gradient(circle at center, #24081e 0%, #090209 100%);
+  padding: 20px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(92%, 620px);
+  background: var(--paper-cream);
+  border: 4px solid var(--rose-pink);
+  border-radius: 24px;
+  padding: 35px 25px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 143, 163, 0.3);
+  color: #2b141d;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+#act-7 #btn-to-final {
+  margin-top: 25px;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity 0.8s ease, transform 0.8s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#act-7 #btn-to-final.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.letter-header-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--deep-burgundy);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter-gif-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.letter-gif-box img {
+  max-width: 110px;
+  height: auto;
+  border-radius: 12px;
+}
+
+.letter-typewriter-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  line-height: 1.75;
+  color: #421e2a;
+  text-align: center;
+  min-height: 150px;
+  white-space: pre-wrap;
+}
+
+.highlight-phrase {
+  color: #c92a54;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(201, 42, 84, 0.2);
+}
+
+/* ============================================================
+   ACT 8: LIVING FINALE (SINGLE-LINE SAIKEERTHI DISPLAY SERIF)
+   ============================================================ */
+#act-8 {
+  background: radial-gradient(circle at center, #350b27 0%, #150413 60%, #070208 100%);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.final-card {
+  width: min(92%, 780px);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 143, 163, 0.3);
+  border-radius: 36px;
+  padding: 45px 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.final-title-happy {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 77, 109, 0.8);
+  margin-bottom: 5px;
+}
+
+.final-title-name {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 7.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--gold-accent);
+  text-shadow: 0 0 20px rgba(247, 197, 102, 0.6);
+  margin-bottom: 15px;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow: hidden;
+}
+
+.final-subtitle-exact {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+  font-style: italic;
+  color: var(--rose-pink);
+  text-shadow: 0 0 12px rgba(255, 143, 163, 0.4);
+  margin-bottom: 25px;
+  max-width: 650px;
+  line-height: 1.5;
+}
+
+.final-message-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-light);
+  max-width: 620px;
+  margin-bottom: 25px;
+  white-space: pre-wrap;
+}
+
+.final-signature {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--rose-pink);
+  margin-bottom: 35px;
+}
+
+.replay-btn {
+  background: transparent;
+  border: 2px solid var(--rose-pink);
+  color: var(--text-light);
+  padding: 12px 36px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.replay-btn:hover {
+  background: var(--rose-pink);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .audio-controller {
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+  }
+  .audio-controller span {
+    display: none;
+  }
+  .envelope-wrapper {
+    padding: 25px 18px;
+  }
+  .final-card {
+    padding: 35px 18px;
+  }
+}
